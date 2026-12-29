@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+}
+
+:root {
+  --dcl-ink: #0a0a0a;
+  --dcl-white: #ffffff;
+  --dcl-off: #f5f5f5;
+  --dcl-green: #2eff7b;
+  --dcl-pink: #ff2e9a;
+  --dcl-blue: #2d5bff;
+  --dcl-pop: #ffd43b;
+  --dcl-line: #e6e6e6;
+  --dcl-line-strong: #dadada;
+  --dcl-error: #b3261e;
+}
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 66px; }
+body { background: var(--dcl-white); color: var(--dcl-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+@layer base {
+  button:not(:disabled), [role='button'] { cursor: pointer; }
+}
+
+@layer components {
+  .field { @apply w-full rounded-[6px] border-2 border-[var(--dcl-ink)] bg-white px-4 py-3 text-[15px] text-[var(--dcl-ink)]; }
+}
+
+.fade-up { animation: fade-up 0.5s ease-out both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } }
+
+/* Floating "Book a call" button */
+@keyframes skc-cta-ring { 0% { box-shadow: 0 0 0 0 rgba(122,255,138,0.75), 0 10px 30px rgba(0,0,0,0.25); } 70% { box-shadow: 0 0 0 18px rgba(122,255,138,0), 0 10px 30px rgba(0,0,0,0.25); } 100% { box-shadow: 0 0 0 0 rgba(122,255,138,0), 0 10px 30px rgba(0,0,0,0.25); } }
+@keyframes skc-cta-shine { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(320%) skewX(-20deg); } }
+@keyframes skc-cta-arrow { 50% { transform: translateX(4px); } }
+.skc-cta { animation: skc-cta-ring 2s ease-out infinite; }
+.skc-cta::after { content: ''; position: absolute; inset: 0; width: 35%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent); animation: skc-cta-shine 3.2s ease-in-out infinite; }
+.skc-cta-arrow { animation: skc-cta-arrow 1.2s ease-in-out infinite; }
+
+dialog.booking::backdrop { background: rgba(10, 10, 10, 0.7); }
+body:has(dialog.booking[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up, .skc-cta, .skc-cta::after, .skc-cta-arrow { animation: none; }
+}
+
+/* Faint paper grain over the whole page */
+body::after { content: ''; position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E"); }
