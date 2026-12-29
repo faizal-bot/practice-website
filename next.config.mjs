@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 export default {
   poweredByHeader: false,
+  // Hostinger's build server refuses the local connections Turbopack uses to reach its
+  // child processes, so run PostCSS in worker threads instead.
+  experimental: {
+    turbopackPluginRuntimeStrategy: 'workerThreads',
+  },
   // Addresses used on the main site that are a single page here.
   async redirects() {
     return [
